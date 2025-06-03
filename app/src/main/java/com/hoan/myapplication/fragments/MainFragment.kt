@@ -1,17 +1,20 @@
 package com.hoan.myapplication.fragments
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.Navigation
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 import com.hoan.myapplication.R
+import com.hoan.myapplication.activities.ProductActivity
 import com.hoan.myapplication.adapters.CategoryOnClickInterface
 import com.hoan.myapplication.adapters.LikeOnClickInterface
 import com.hoan.myapplication.adapters.MainCategoryAdapter
@@ -49,13 +52,6 @@ class MainFragment : Fragment(R.layout.fragment_mainpage),
         databaseReference = FirebaseDatabase.getInstance().getReference("products")
         auth = FirebaseAuth.getInstance()
 
-
-        if (auth.currentUser == null) {
-            Navigation.findNavController(requireActivity(), R.id.fragmentContainerView)
-                .navigate(R.id.action_mainFragment_to_signInFragment)
-            return
-        }
-
         categoryList.add("Trending")
         binding.rvMainCategories.setHasFixedSize(true)
         val categoryLayoutManager = LinearLayoutManager(context, RecyclerView.HORIZONTAL, false)
@@ -73,34 +69,7 @@ class MainFragment : Fragment(R.layout.fragment_mainpage),
         loadLikedProducts()
 
 
-        binding.bnvMain.setOnItemSelectedListener {
-            when (it.itemId) {
-                R.id.mainFragment -> {
-                    Navigation.findNavController(requireActivity(), R.id.fragmentContainerView)
-                        .navigate(R.id.action_mainFragment_self)
-                    true
-                }
-                R.id.likeFragment -> {
-                    Toast.makeText(requireContext(), "Please sign in first", Toast.LENGTH_SHORT).show()
-                    Navigation.findNavController(requireActivity(), R.id.fragmentContainerView)
-                        .navigate(R.id.action_mainFragment_to_signInFragment)
-                    true
-                }
-                R.id.cartFragment -> {
-                    Toast.makeText(requireContext(), "Please sign in first", Toast.LENGTH_SHORT).show()
-                    Navigation.findNavController(requireActivity(), R.id.fragmentContainerView)
-                        .navigate(R.id.action_mainFragment_to_signInFragment)
-                    true
-                }
-                R.id.profileFragment -> {
-                    auth.signOut()
-                    Navigation.findNavController(requireActivity(), R.id.fragmentContainerView)
-                        .navigate(R.id.action_mainFragment_to_signInFragment)
-                    true
-                }
-                else -> false
-            }
-        }
+
     }
 
     private fun setCategoryList() {
@@ -220,22 +189,16 @@ class MainFragment : Fragment(R.layout.fragment_mainpage),
 
 
     override fun onClickProduct(item: Product) {
+        val intent = Intent(requireContext(), ProductActivity::class.java)
 
-        val direction = MainFragmentDirections
-            .actionMainFragmentToDetailsFragment(
-                item.id!!
-            )
+        intent.putExtra("productId", item.id)
 
-        Navigation.findNavController(requireView())
-            .navigate(direction)
+        startActivity(intent)
+        requireActivity().finish()
     }
 
     override fun onClickLike(item: Product) {
-        if (auth.currentUser == null) {
-            Toast.makeText(requireContext(), "Please sign in first", Toast.LENGTH_SHORT).show()
-            Navigation.findNavController(requireActivity(), R.id.fragmentContainerView)
-                .navigate(R.id.action_mainFragment_to_signInFragment)
-        } else {
+
             likeDBRef.orderByChild("pid").equalTo(item.id)
                 .addListenerForSingleValueEvent(object : ValueEventListener {
                     override fun onDataChange(snapshot: DataSnapshot) {
@@ -274,17 +237,8 @@ class MainFragment : Fragment(R.layout.fragment_mainpage),
                     }
                 })
         }
-    }
-
 
     override fun onUnlike(item: Product) {
-        if (auth.currentUser == null) {
-            Toast.makeText(requireContext(), "Please sign in first", Toast.LENGTH_SHORT).show()
-            Navigation.findNavController(requireActivity(), R.id.fragmentContainerView)
-                .navigate(R.id.action_mainFragment_to_signInFragment)
-            return
-        }
-
         likeDBRef.orderByChild("pid").equalTo(item.id)
             .addListenerForSingleValueEvent(object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
@@ -306,6 +260,11 @@ class MainFragment : Fragment(R.layout.fragment_mainpage),
                     Toast.makeText(requireContext(), "Error: ${error.message}", Toast.LENGTH_SHORT).show()
                 }
             })
+    }
+
+
+    companion object {
+        fun newInstance() = MainFragment()
     }
 
 }

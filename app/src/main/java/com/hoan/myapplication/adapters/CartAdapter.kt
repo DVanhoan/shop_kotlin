@@ -3,6 +3,7 @@ package com.hoan.myapplication.adapters
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.hoan.myapplication.databinding.CartproductItemBinding
@@ -40,7 +41,7 @@ class CartAdapter(
         Glide.with(context).load(currentItem.imageUrl).into(holder.binding.ivCartProduct)
 
         holder.binding.tvCartProductName.text = currentItem.name
-        holder.binding.tvCartProductPrice.text = "₹${currentItem.price}"
+        holder.binding.tvCartProductPrice.text = "$${currentItem.price}"
         holder.binding.tvCartItemCount.text = currentItem.quantity.toString()
         holder.binding.tvCartProductSize.text = currentItem.size
 
@@ -69,5 +70,16 @@ class CartAdapter(
 
     interface OnLongClickRemove {
         fun onLongRemove(item: Cart, position: Int)
+    }
+
+
+    abstract class SwipeToDeleteCallback : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT) {
+        override fun onMove(
+            recyclerView: RecyclerView,
+            viewHolder: RecyclerView.ViewHolder,
+            target: RecyclerView.ViewHolder
+        ): Boolean {
+            return false // không cho phép kéo lên xuống
+        }
     }
 }

@@ -56,22 +56,8 @@
         app:layout_constraintStart_toStartOf="@id/llTextGroup"
         app:layout_constraintTop_toBottomOf="@id/llTextGroup"
         app:layout_constraintVertical_bias="1.0"
-        tools:listitem="@layout/shoedisplaymain_item" />
+        tools:listitem="@layout/product_item" />
 
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bnv_main"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/custom_bnv"
-        android:elevation="10dp"
-        app:itemIconTint="@color/black"
-        app:itemTextColor="@color/black"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:menu="@menu/bnv_items" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

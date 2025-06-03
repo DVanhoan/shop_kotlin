@@ -9,7 +9,7 @@
 
 
     <solid
-        android:color="@color/black"
+        android:color="#53B175"
         />
 
 

@@ -3,7 +3,6 @@ package com.hoan.myapplication.fragments
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
-import androidx.navigation.Navigation
 import androidx.recyclerview.widget.GridLayoutManager
 import com.hoan.myapplication.utils.Extensions.toast
 
@@ -38,11 +37,6 @@ class LikeFragment(): Fragment(R.layout.fragment_likepage), LikedProductOnClickI
         auth = FirebaseAuth.getInstance()
         likedProductList = ArrayList()
         adapter = LikeAdapter(requireContext(),likedProductList,this,this)
-
-
-        binding.likeActualToolbar.setNavigationOnClickListener {
-            Navigation.findNavController(requireView()).popBackStack()
-        }
 
 
         val productLayoutManager = GridLayoutManager(context, 2)
@@ -102,5 +96,7 @@ class LikeFragment(): Fragment(R.layout.fragment_likepage), LikedProductOnClickI
             })
     }
 
-
+    companion object {
+        fun newInstance() = LikeFragment()
+    }
 }

@@ -1,29 +1,31 @@
-package com.hoan.myapplication.fragments
+package com.hoan.myapplication.activities
 
+import android.content.Intent
 import android.os.Bundle
-import android.view.View
 import android.widget.Button
-import androidx.fragment.app.Fragment
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.Navigation
-import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
-import com.hoan.myapplication.utils.Extensions.toast
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.database.*
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ValueEventListener
 import com.hoan.myapplication.R
 import com.hoan.myapplication.adapters.SizeAdapter
 import com.hoan.myapplication.adapters.SizeOnClickInterface
-import com.hoan.myapplication.databinding.FragmentDetailspageBinding
+import com.hoan.myapplication.databinding.ActivityProductBinding
+import com.hoan.myapplication.fragments.CartFragment
 import com.hoan.myapplication.models.Order
 import com.hoan.myapplication.models.Product
 
-class DetailsFragment : Fragment(R.layout.fragment_detailspage), SizeOnClickInterface {
-
-    private lateinit var binding: FragmentDetailspageBinding
+class ProductActivity : AppCompatActivity() , SizeOnClickInterface {
+    private lateinit var binding : ActivityProductBinding
     private lateinit var productDatabaseReference: DatabaseReference
     private lateinit var sizeAdapter: SizeAdapter
     private lateinit var auth: FirebaseAuth
-    private val args: DetailsFragmentArgs by navArgs()
 
     private lateinit var currentUID :  String
     private lateinit var orderImageUrl:String
@@ -32,20 +34,22 @@ class DetailsFragment : Fragment(R.layout.fragment_detailspage), SizeOnClickInte
     private var orderQuantity:Int  = 1
     private lateinit var orderPrice:String
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        binding = FragmentDetailspageBinding.bind(view)
+        binding = ActivityProductBinding.inflate(layoutInflater)
+
+        setContentView(binding.root)
 
         productDatabaseReference = FirebaseDatabase.getInstance().getReference("products")
 
-        val productId = args.productId
+        val productId = intent.getStringExtra("productId")
         auth = FirebaseAuth.getInstance()
 
         currentUID = auth.currentUser?.uid ?: ""
 
         binding.detailActualToolbar.setNavigationOnClickListener {
-            Navigation.findNavController(requireView()).popBackStack()
+            finish()
         }
 
 
@@ -58,7 +62,7 @@ class DetailsFragment : Fragment(R.layout.fragment_detailspage), SizeOnClickInte
 
                         if (products!!.id == productId) {
                             Glide
-                                .with(requireContext())
+                                .with(this@ProductActivity)
                                 .load(products.imageUrl)
                                 .into(binding.ivDetails)
 
@@ -75,7 +79,7 @@ class DetailsFragment : Fragment(R.layout.fragment_detailspage), SizeOnClickInte
             }
 
             override fun onCancelled(error: DatabaseError) {
-                requireActivity().toast(error.message)
+                Toast.makeText(this@ProductActivity, error.message, Toast.LENGTH_SHORT).show()
             }
 
         }
@@ -93,18 +97,11 @@ class DetailsFragment : Fragment(R.layout.fragment_detailspage), SizeOnClickInte
         sizeList.add("10")
 
 
-        sizeAdapter = SizeAdapter(requireContext() , sizeList , this)
+        sizeAdapter = SizeAdapter(this@ProductActivity , sizeList , this)
         binding.rvSelectSize.adapter = sizeAdapter
 
 
         binding.btnDetailsAddToCart.setOnClickListener {
-
-            if (auth.currentUser == null) {
-                requireActivity().toast("Bạn cần đăng nhập để thêm vào giỏ hàng.")
-                Navigation.findNavController(view).navigate(R.id.action_detailsFragment_to_signInFragment)
-                return@setOnClickListener
-            }
-
             val orderedProduct = Order(
                 id = null,
                 uid = currentUID,
@@ -117,17 +114,24 @@ class DetailsFragment : Fragment(R.layout.fragment_detailspage), SizeOnClickInte
             )
 
             if(orderSize.isNullOrBlank()){
-                requireActivity().toast("Select Size")
+                Toast.makeText(this@ProductActivity, "Select Size", Toast.LENGTH_SHORT).show()
             }else{
                 addDataToOrdersDatabase(orderedProduct)
 
-                Navigation.findNavController(view).navigate(R.id.action_detailsFragment_to_cartFragment)
+                Toast.makeText(this@ProductActivity, "Added to Cart", Toast.LENGTH_SHORT).show()
+
+                val intent = Intent(this, MainActivity::class.java)
+                intent.putExtra(MainActivity.EXTRA_SHOW_CART, true)
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                startActivity(intent)
+                finish()
             }
 
 
         }
 
     }
+
 
     private fun addDataToOrdersDatabase(orderedProduct: Order) {
         val orderDatabaseReference = FirebaseDatabase.getInstance().getReference("orders")
@@ -137,17 +141,18 @@ class DetailsFragment : Fragment(R.layout.fragment_detailspage), SizeOnClickInte
 
         orderDatabaseReference.child(orderId!!).setValue(orderedProduct)
             .addOnSuccessListener {
-                requireActivity().toast("Order successfully added to database!")
+                Toast.makeText(this@ProductActivity, "Order successfully added to database!", Toast.LENGTH_SHORT).show()
             }
             .addOnFailureListener { e ->
-                requireActivity().toast("Failed to add order: ${e.localizedMessage}")
+               Toast.makeText(this@ProductActivity, "Failed to add order: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
             }
     }
 
 
-    override fun onClickSize(button: Button , position :Int) {
+    override fun onClickSize(button: Button, position :Int) {
         orderSize = button.text.toString()
-        requireActivity().toast("Size ${button.text} Selected")
+        Toast.makeText(this@ProductActivity, "Size ${button.text} Selected", Toast.LENGTH_SHORT).show()
     }
+
 
 }

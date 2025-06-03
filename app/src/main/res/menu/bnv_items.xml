@@ -8,10 +8,10 @@
         android:title="HomePage" />
 
     <item
-        android:id="@+id/likeFragment"
+        android:id="@+id/searchFragment"
         android:enabled="true"
-        android:icon="@drawable/ic_heart_svgrepo_com"
-        android:title="LikePage" />
+        android:icon="@drawable/ic_baseline_search_24"
+        android:title="SearchPage" />
 
     <item
         android:id="@+id/cartFragment"
@@ -20,9 +20,15 @@
         android:title="CartPage" />
 
     <item
+        android:id="@+id/likeFragment"
+        android:enabled="true"
+        android:icon="@drawable/ic_heart_svgrepo_com"
+        android:title="LikePage" />
+
+    <item
         android:id="@+id/profileFragment"
         android:enabled="true"
-        android:icon="@drawable/logout_svg"
+        android:icon="@drawable/ic_baseline_person_24"
         android:title="ProfilePage" />
 
 </menu>

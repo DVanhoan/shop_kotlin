@@ -1,32 +1,24 @@
-package com.hoan.myapplication.fragments
+package com.hoan.myapplication.activities
 
+import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import androidx.fragment.app.Fragment
-import androidx.navigation.Navigation
-import com.hoan.myapplication.utils.Extensions.toast
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
-import com.hoan.myapplication.R
-import com.hoan.myapplication.databinding.FragmentSignupBinding
+import com.hoan.myapplication.databinding.ActivitySignupBinding
 
-class SignUpFragment : Fragment(R.layout.fragment_signup) {
+class SignUpActivity : AppCompatActivity() {
+    private lateinit var binding : ActivitySignupBinding
+    private lateinit var auth: FirebaseAuth
 
-    private lateinit var binding: FragmentSignupBinding
-    private lateinit var auth : FirebaseAuth
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
+        binding = ActivitySignupBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-
-        binding = FragmentSignupBinding.bind(view)
         auth = FirebaseAuth.getInstance()
-
-
-
-
-
 
         binding.btnSignUp.setOnClickListener {
 
@@ -39,11 +31,14 @@ class SignUpFragment : Fragment(R.layout.fragment_signup) {
             }
         }
         binding.tvNavigateToSignIn.setOnClickListener {
-            Navigation.findNavController(view).navigate(R.id.action_signUpFragment_to_signInFragment)
+            intent = Intent(this, SignInActivity::class.java)
+
+            startActivity(intent)
+            finish()
         }
-
-
     }
+
+
 
     private fun createUser(email: String, password: String) {
         auth.createUserWithEmailAndPassword(email, password)
@@ -60,19 +55,19 @@ class SignUpFragment : Fragment(R.layout.fragment_signup) {
 
                     databaseReference.child(userId).setValue(userMap)
                         .addOnSuccessListener {
-                            requireActivity().toast("User created successfully")
+                            Toast.makeText(this, "User created successfully", Toast.LENGTH_SHORT).show()
 
-                            Navigation.findNavController(requireView())
-                                .navigate(R.id.action_signUpFragment_to_mainFragment)
+                            intent = Intent(this, MainActivity::class.java)
+
+                            startActivity(intent)
+                            finish()
                         }
                         .addOnFailureListener { e ->
-                            requireActivity().toast("Error: ${e.message}")
+                            Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
                         }
                 } else {
-                    requireActivity().toast(task.exception!!.localizedMessage ?: "Sign-up failed")
+                    Toast.makeText(this, task.exception!!.localizedMessage ?: "Sign-up failed", Toast.LENGTH_SHORT).show()
                 }
             }
     }
-
-
 }

@@ -7,22 +7,21 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.hoan.myapplication.databinding.ShoedisplaymainItemBinding
+import com.hoan.myapplication.databinding.ProductItemBinding
 import com.hoan.myapplication.models.Like
 
 class LikeAdapter(private val context: Context,
                   private val list: ArrayList<Like>,
                   private val productClickInterface: LikedProductOnClickInterface,
                   private val likeClickInterface: LikedOnClickInterface,
-
                   ) : RecyclerView.Adapter<LikeAdapter.ViewHolder>() {
 
 
-    inner class ViewHolder(val binding: ShoedisplaymainItemBinding) :
+    inner class ViewHolder(val binding: ProductItemBinding) :
         RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        return ViewHolder(ShoedisplaymainItemBinding.inflate(LayoutInflater.from(parent.context),
+        return ViewHolder(ProductItemBinding.inflate(LayoutInflater.from(parent.context),
             parent,
             false))
     }
