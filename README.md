@@ -44,7 +44,19 @@
 ## Một vài hình giao diện
 
 ![Màn hình chính](docs/screenshots/screen_main.png)
+
+-
+
 ![Màn hình sản phẩm](docs/screenshots/screen_product.png)
+
+-
+
 ![Màn hình giỏ hàng](docs/screenshots/cart.png)
+
+-
+
 ![Màn hình sản phẩm yêu thích](docs/screenshots/favaurite.png)
+
+-
+
 ![Màn hình cá nhân](docs/screenshots/profile.png)
