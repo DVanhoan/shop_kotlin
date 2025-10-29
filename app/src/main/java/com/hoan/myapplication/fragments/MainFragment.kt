@@ -194,7 +194,6 @@ class MainFragment : Fragment(R.layout.fragment_mainpage),
         intent.putExtra("productId", item.id)
 
         startActivity(intent)
-        requireActivity().finish()
     }
 
     override fun onClickLike(item: Product) {
