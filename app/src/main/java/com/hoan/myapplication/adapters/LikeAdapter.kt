@@ -29,7 +29,7 @@ class LikeAdapter(private val context: Context,
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val currentItem = list[position]
         holder.binding.tvNameShoeDisplayItem.text = "${currentItem.brand} ${currentItem.name}"
-        holder.binding.tvPriceShoeDisplayItem.text = "₹${currentItem.price}"
+        holder.binding.tvPriceShoeDisplayItem.text = "$${currentItem.price}"
         holder.binding.btnLike.backgroundTintList = ColorStateList.valueOf(Color.RED)
 
 
@@ -55,8 +55,6 @@ class LikeAdapter(private val context: Context,
     override fun getItemCount(): Int {
         return list.size
     }
-
-
 }
 
 interface LikedProductOnClickInterface {

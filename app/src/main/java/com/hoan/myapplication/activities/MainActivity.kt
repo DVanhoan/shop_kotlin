@@ -15,7 +15,6 @@ import com.hoan.myapplication.fragments.MainFragment
 import com.hoan.myapplication.fragments.ProfileFragment
 
 class MainActivity : AppCompatActivity() {
-
     private lateinit var auth: FirebaseAuth
     private lateinit var binding: ActivityMainBinding
 

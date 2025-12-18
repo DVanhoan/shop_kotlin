@@ -70,7 +70,7 @@ class ProductActivity : AppCompatActivity() , SizeOnClickInterface {
                             orderName = products.name!!
                             orderPrice = products.price!!
 
-                            binding.tvDetailsProductPrice.text = "₹${products.price}"
+                            binding.tvDetailsProductPrice.text = "$${products.price}"
                             binding.tvDetailsProductName.text = "${products.brand} ${products.name}"
                             binding.tvDetailsProductDescription.text = products.description
                         }

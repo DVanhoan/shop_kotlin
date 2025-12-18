@@ -45,7 +45,6 @@ class LikeFragment(): Fragment(R.layout.fragment_likepage), LikedProductOnClickI
         binding.rvLikedProducts.layoutManager = productLayoutManager
         binding.rvLikedProducts.adapter = adapter
 
-
         displayLikedProducts()
 
     }
